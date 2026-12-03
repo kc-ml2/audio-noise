@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+data/
+results/
+*.npz
+*.pt
+*.pth
+.DS_Store

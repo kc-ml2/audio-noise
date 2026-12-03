@@ -1,0 +1,211 @@
+{
+  "version": 3,
+  "paper": "The Corrupted Yardstick",
+  "artifacts_are_gitignored": true,
+  "results": {
+    "primary_grid": {
+      "artifact": "results/aaai27/primary_bundle/fullds_report.json",
+      "per_clip_glob": "results/aaai27/primary_bundle/fullds_*.npz",
+      "script": "scripts/nchi_fullds_report.py",
+      "protocol": {
+        "k": 20,
+        "projection_rank": 2,
+        "test_snrs_db": [
+          0,
+          6,
+          10
+        ],
+        "bootstrap_resamples": 5000,
+        "design": "105 conditions: three complete 30-cell grids plus one 15-cell partial grid",
+        "pipeline_settings": ["clean", "mu-law", "low-pass", "clipping", "aliasing"],
+        "snr_axis": "DEMAND noise at 0, 6, and 10 dB; independent of the five pipeline settings",
+        "bundle_integrity": "bundle_manifest.json records the exact 90+15 cell set and SHA-256 hashes for every NPZ, RAVDESS metadata file, and fullds_report.json",
+        "current_score": "true-class log-probability (the objective now defined explicitly in the paper; not top1 margin)",
+        "objective_decision": "Retained as final on 2026-07-27; see the dated deviation in experiments/aaai27_experiment_registry.json.",
+        "compatibility_artifact": "results/aaai27/metadata/compat_glap_mulaw_ranking_compare.json",
+        "legacy_label": "Some artifact filenames call this score 'margin'."
+      }
+    },
+    "ravdess_actor_disjoint": {
+      "status": "completed",
+      "bundle": "results/aaai27/primary_bundle/bundle_manifest.json",
+      "report": "results/aaai27/primary_bundle/fullds_report.json",
+      "per_clip_glob": "results/aaai27/ravdess_eval/fullds_*_ravdess.npz",
+      "metadata_glob": "results/aaai27/ravdess_eval/fullds_*_ravdess.metadata.json",
+      "prompt_metadata_glob": "results/aaai27/metadata/ravdess_prompt_dev_*.json",
+      "script": "scripts/run_aaai27_ravdess_eval.py",
+      "protocol": {
+        "prompt_development_actors": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "evaluation_actors": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "development_n": 360,
+        "evaluation_n": 1080,
+        "actor_and_filename_overlap": 0
+      }
+    },
+    "seed_battery": {
+      "status": "completed",
+      "artifact": "results/aaai27/seed_battery/seed_battery_report.json",
+      "per_clip_glob": "results/aaai27/seed_battery/seed*/evaluations/glap_*.npz",
+      "ranking_glob": "results/aaai27/seed_battery/seed*/rankings/*_glap_*.csv",
+      "script": "scripts/nchi_remaining_reports.py",
+      "protocol": {
+        "backbone": "GLAP",
+        "pipelines": ["mulaw", "lowpass4k", "alias8k"],
+        "datasets": ["us8k", "fsd50k", "gtzan"],
+        "seeds": [0, 1, 2],
+        "inference": "resample 3 complete seeds; retain all 9 fixed cells; resample clips within seed-cell; equal-weight cells within seed, then average seeds"
+      }
+    },
+    "heterogeneous_noise": {
+      "per_clip_glob": "results/nchi/fullds_{glap,mas}_{mulaw,lowpass4k,alias8k}_{us8k,fsd50k,gtzan,nsynth}_MIX.npz",
+      "ranking_glob": "results/nchi/{margin,full}_{glap,mas}_pc-{mulaw,lowpass4k,alias8k}_mix.csv",
+      "script": "scripts/nchi_attrbattery.py",
+      "protocol": {
+        "cells": 24,
+        "noise_types": [
+          "demand",
+          "musan",
+          "babble",
+          "gaussian",
+          "music"
+        ],
+        "k": 20,
+        "projection_rank": 2
+      }
+    },
+    "trusted_reference": {
+      "ranking": "results/nchi/full_glap_pc-mulaw-cleanref_esc50.csv",
+      "per_clip": "results/nchi/fullds_glap_mulaw_us8k_CLEANREF.npz",
+      "script": "scripts/nchi_glap.py",
+      "replication_status": "completed with mixed outcomes and exact paired validation",
+      "replication_report": "results/aaai27/trusted_reference/trusted_reference_report.json",
+      "replication_per_clip_glob": "results/aaai27/trusted_reference/{paired,evaluations}/*.npz",
+      "replication_metadata_glob": "results/aaai27/trusted_reference/{paired,evaluations}/*.metadata.json",
+      "replication_ranking_glob": "results/aaai27/trusted_reference/rankings/*.csv",
+      "protocol": {
+        "backbone": "GLAP",
+        "registered_cells": [
+          {
+            "pipeline": "mulaw",
+            "dataset": "US8K"
+          },
+          {
+            "pipeline": "alias8k",
+            "dataset": "US8K"
+          },
+          {
+            "pipeline": "mulaw",
+            "dataset": "FSD50K"
+          }
+        ],
+        "pairing_requirement": "identical targets, per-SNR base vectors, clip IDs, calibration IDs, seeds, and protocol metadata before paired subtraction",
+        "ranking_calibration_n": 250,
+        "drift_calibration_n": 500,
+        "k": 20,
+        "projection_rank": 2
+      }
+    },
+    "figure3_correlations": {
+      "artifact": "results/aaai27/diagnostics/figure3_correlation_report.json",
+      "script": "scripts/nchi_attrbattery.py",
+      "protocol": {
+        "ranking_calibration_n": 250,
+        "pipelines": "clean backbone-specific pipelines",
+        "reference_signal": "causal text score",
+        "correlation": "Spearman rho over all heads"
+      }
+    },
+    "pseudo_label": {
+      "ranking": "results/nchi/margin_glap_pc-mulaw-PSEUDO_esc50.csv",
+      "per_clip": "results/nchi/fullds_glap_mulaw_us8k_PSEUDO.npz",
+      "script": "scripts/nchi_glap.py"
+    },
+    "asr_whisper_family": {
+      "qwen_summary": "results/nchi/audiollm_qwen2audio_pc-mulaw_asr.csv",
+      "qwen_per_utterance": "results/nchi/audiollm_qwen2audio_pc-mulaw_asr_perclip.npz",
+      "voxtral_summary": "results/nchi/audiollm_voxtral_pc-mulaw_asr.csv",
+      "voxtral_per_utterance": "results/nchi/audiollm_voxtral_pc-mulaw_asr_perclip.npz",
+      "script": "scripts/nchi_audiollm.py",
+      "protocol": {
+        "calibration_n": 100,
+        "test_n": 500,
+        "k": 16,
+        "corruption": "babble@0dB + mulaw",
+        "operator": "hard head ablation"
+      }
+    },
+    "asr_granite": {
+      "artifact": "results/granite_phase1/results_full.json",
+      "engineering_validation": "results/granite_phase1/engineering_validation.json",
+      "broad_ablation_validation": "results/granite_phase1/broad_ablation_validation.json",
+      "script": "experiments/granite_phase1.py",
+      "protocol": {
+        "calibration_n": 100,
+        "test_n": 500,
+        "k": 3,
+        "corruption": "babble@0dB + mulaw",
+        "operator": "hard head ablation",
+        "outcome": "unimodal significantly better than transcript-log-likelihood selection"
+      }
+    },
+    "baseline_full": {
+      "us8k": "results/nchi/baselines_FULL_us8k_music_and_speech.csv",
+      "fsd50k": "results/nchi/baselines_FULL_fsd50k_music_and_speech.csv",
+      "script": "scripts/nchi_baselines.py",
+      "warning": "Uses hard suppression, not the rank-2 projection in the main grid; must rerun or relabel before comparison."
+    },
+    "transductive_composition": {
+      "artifact": "results/nchi/stackbaselines_mas.csv",
+      "script": "scripts/nchi_transclip.py",
+      "protocol": {
+        "datasets": [
+          "US8K subset n=400",
+          "ESC-50 held-out n=400"
+        ],
+        "k": 40,
+        "projection_rank": 2,
+        "calibration_n": 150,
+        "warning": "Subset-scale and no per-clip CI in current artifact."
+      }
+    },
+    "learned_gate": {
+      "artifacts": [
+        "results/nchi/learngate_us8k_demand.csv",
+        "results/nchi/learngate_us8k_seed1.csv",
+        "results/nchi/learngate_us8k_seed2.csv"
+      ],
+      "script": "scripts/nchi_learngate.py",
+      "protocol": {
+        "validation_n": 500,
+        "candidate_heads": 60,
+        "warning": "Learned scalar gates are a distinct operator from the main projection repair."
+      }
+    }
+  }
+}

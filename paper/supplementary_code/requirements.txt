@@ -1,0 +1,19 @@
+# Core environment, tested with Python 3.10+ and a single CUDA device.
+torch==2.5.1
+torchaudio==2.5.1
+transformers==4.46.3
+librosa==0.10.2.post1
+soundfile==0.12.1
+numpy==1.26.4
+pandas==2.2.3
+matplotlib==3.9.2
+seaborn==0.13.2
+open_clip_torch==2.30.0
+requests==2.32.3
+tqdm==4.67.1
+scipy
+
+# GLAP and M2D need the official model repositories on PYTHONPATH. They are
+# imported lazily, so the rest of the bundle runs without them:
+#   glap_model   -> official GLAP release (mispeech/GLAP)
+#   portable_m2d -> M2D-CLAP release (kyutai/m2d-clap)
