@@ -8,3 +8,6 @@ results/
 figs/
 *.log
 .DS_Store
+*.npz
+*.pt
+*.pth

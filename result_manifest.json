@@ -21,7 +21,7 @@
         "snr_axis": "DEMAND noise at 0, 6, and 10 dB; independent of the five pipeline settings",
         "bundle_integrity": "bundle_manifest.json records the exact 90+15 cell set and SHA-256 hashes for every NPZ, RAVDESS metadata file, and fullds_report.json",
         "current_score": "true-class log-probability (the objective now defined explicitly in the paper; not top1 margin)",
-        "objective_decision": "Retained as final on 2026-07-27; see the dated deviation in experiments/aaai27_experiment_registry.json.",
+        "objective_decision": "Retained as final on 2026-07-27.",
         "compatibility_artifact": "results/aaai27/metadata/compat_glap_mulaw_ranking_compare.json",
         "legacy_label": "Some artifact filenames call this score 'margin'."
       }
@@ -32,7 +32,7 @@
       "report": "results/aaai27/primary_bundle/fullds_report.json",
       "per_clip_glob": "results/aaai27/ravdess_eval/fullds_*_ravdess.npz",
       "metadata_glob": "results/aaai27/ravdess_eval/fullds_*_ravdess.metadata.json",
-      "prompt_metadata_glob": "results/aaai27/metadata/ravdess_prompt_dev_*.json",
+      "prompt_metadata_glob": "metadata/ravdess_prompt_dev_*.json",
       "script": "scripts/run_aaai27_ravdess_eval.py",
       "protocol": {
         "prompt_development_actors": [
